@@ -6,11 +6,16 @@ function About() {
     <div>
       {/* Navbar */}
       <nav className="navbar">
-        <div className="logo">LOGO</div>
+        <div className="logo">
+          <img src="/Images/logo.jpg" alt="Logo" className="logo-img" />
+          <div className="logo-name">
+            Burak Eye Center
+            <span>Specialized Eye Care</span>
+          </div>
+        </div>
         <ul className="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/doctors">Doctors</a></li>
           <li><a href="/services">Services</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
