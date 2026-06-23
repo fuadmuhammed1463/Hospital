@@ -31,7 +31,6 @@ function Contact() {
 
   return (
     <div>
-      {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
           <img src="/Images/logo.jpg" alt="Logo" className="logo-img" />
@@ -45,17 +44,15 @@ function Contact() {
           <li><a href="/about">About</a></li>
           <li><a href="/doctors">Doctors</a></li>
           <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </nav>
 
-      {/* Hero */}
       <section className="contact-hero">
         <h1>Contact Us</h1>
-        <p>We're here to help — reach out anytime</p>
+        <p>We are here to help - reach out anytime</p>
       </section>
 
-      {/* Info Cards */}
       <section className="contact-info">
         <div className="info-card">
           <span>📍</span>
@@ -77,18 +74,17 @@ function Contact() {
         <div className="info-card">
           <span>🕐</span>
           <h3>Working Hours</h3>
-          <p>Mon – Fri: 8:00 AM – 8:00 PM</p>
-          <p>Sat – Sun: 9:00 AM – 5:00 PM</p>
+          <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+          <p>Sat - Sun: 9:00 AM - 5:00 PM</p>
         </div>
       </section>
 
-      {/* Form + Map */}
       <section className="contact-main">
         <div className="contact-form-box">
           <h2>Send Us a Message</h2>
           {sent ? (
             <div className="success-msg">
-              ✅ Your message has been sent! We'll get back to you shortly.
+              Your message has been sent! We will get back to you shortly.
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
@@ -105,7 +101,7 @@ function Contact() {
               <div className="form-row">
                 <div className="form-group">
                   <label>Phone Number</label>
-                  <input name="phone" type="tel" placeholder="+90 212 000 0000" value={form.phone} onChange={handleChange} />
+                  <input name="phone" type="tel" placeholder="+251 900 000 000" value={form.phone} onChange={handleChange} />
                 </div>
                 <div className="form-group">
                   <label>Subject</label>
@@ -123,7 +119,7 @@ function Contact() {
                 <textarea name="message" rows="5" placeholder="Write your message here..." value={form.message} onChange={handleChange} required />
               </div>
               <button type="submit" className="submit-btn">Send Message</button>
-              {error && <p style={{color:"red",marginTop:10,fontSize:"0.85rem"}}>{error}</p>}
+              {error && <p style={{ color: "red", marginTop: 10, fontSize: "0.85rem" }}>{error}</p>}
             </form>
           )}
         </div>
@@ -141,7 +137,6 @@ function Contact() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <p>© 2026 Burak Specialized Eye Care Center</p>
       </footer>

@@ -31,7 +31,6 @@ function Dashboard() {
 
   return (
     <div>
-      {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
           <img src="/Images/logo.jpg" alt="Logo" className="logo-img" />
@@ -44,42 +43,27 @@ function Dashboard() {
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
         <button className="logout-btn" onClick={handleLogout}>Logout</button>
       </nav>
 
       <div className="dashboard">
-        {/* Welcome */}
         <div className="dash-header">
           <div>
             <h1>Welcome, {user?.name} 👋</h1>
             <p>{user?.email}</p>
           </div>
-          <a href="/contact" className="new-appt-btn">+ New Appointment</a>
+          <a href="/contact.html" className="new-appt-btn">+ New Appointment</a>
         </div>
 
-        {/* Stats */}
         <div className="dash-stats">
-          <div className="dash-stat-card">
-            <h3>{appointments.length}</h3>
-            <p>Total Appointments</p>
-          </div>
-          <div className="dash-stat-card">
-            <h3>{appointments.filter((a) => a.status === "pending").length}</h3>
-            <p>Pending</p>
-          </div>
-          <div className="dash-stat-card">
-            <h3>{appointments.filter((a) => a.status === "confirmed").length}</h3>
-            <p>Confirmed</p>
-          </div>
-          <div className="dash-stat-card">
-            <h3>{appointments.filter((a) => a.status === "cancelled").length}</h3>
-            <p>Cancelled</p>
-          </div>
+          <div className="dash-stat-card"><h3>{appointments.length}</h3><p>Total Appointments</p></div>
+          <div className="dash-stat-card"><h3>{appointments.filter((a) => a.status === "pending").length}</h3><p>Pending</p></div>
+          <div className="dash-stat-card"><h3>{appointments.filter((a) => a.status === "confirmed").length}</h3><p>Confirmed</p></div>
+          <div className="dash-stat-card"><h3>{appointments.filter((a) => a.status === "cancelled").length}</h3><p>Cancelled</p></div>
         </div>
 
-        {/* Appointments Table */}
         <div className="dash-table-box">
           <h2>My Appointments</h2>
           {loading ? (
@@ -89,7 +73,7 @@ function Dashboard() {
           ) : appointments.length === 0 ? (
             <div className="dash-empty">
               <p>No appointments yet.</p>
-              <a href="/contact" className="new-appt-btn">Book Now</a>
+              <a href="/contact.html" className="new-appt-btn">Book Now</a>
             </div>
           ) : (
             <table className="dash-table">

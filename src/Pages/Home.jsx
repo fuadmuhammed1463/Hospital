@@ -5,9 +5,9 @@ import "./Home.css";
 function Home() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "null");
+
   return (
     <div>
-      {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
           <img src="/Images/logo.jpg" alt="Logo" className="logo-img" />
@@ -19,19 +19,17 @@ function Home() {
         <ul className="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/doctors">Doctors</a></li>
           <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
         <a href="/login" className="nav-btn">
           {user ? user.name : "Book Appointment"}
         </a>
       </nav>
 
-      {/* Hero */}
       <section className="hero">
         <div className="hero-content">
-          <p className="hero-tag">🏥 Trusted Eye Care in Ethiopia</p>
+          <p className="hero-tag">Trusted Eye Care in Ethiopia</p>
           <h1>See the World<br /><span>With Clarity</span></h1>
           <p className="hero-sub">Advanced ophthalmology care delivered with compassion.<br />Your vision is our mission.</p>
           <div className="hero-btns">
@@ -50,7 +48,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Features */}
       <section className="features">
         <div className="section-label">Why Choose Us</div>
         <h2 className="section-title">Care You Can Trust</h2>
@@ -78,7 +75,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Services */}
       <section className="services-home">
         <div className="services-home-inner">
           <div className="section-label light">What We Offer</div>
@@ -103,7 +99,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="testimonials">
         <div className="section-label">Patient Stories</div>
         <h2 className="section-title">What Our Patients Say</h2>
@@ -132,14 +127,12 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="home-cta">
         <h2>Ready to Improve Your Vision?</h2>
         <p>Book a consultation with our specialists today.</p>
         <a href="/login" className="btn-primary">Get Started</a>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-brand">
@@ -153,7 +146,7 @@ function Home() {
             <a href="/">Home</a>
             <a href="/about">About</a>
             <a href="/services">Services</a>
-            <a href="/contact">Contact</a>
+            <a href="/contact.html">Contact</a>
           </div>
           <p className="footer-copy">© 2026 Burak Specialized Eye Care Center. All rights reserved.</p>
         </div>

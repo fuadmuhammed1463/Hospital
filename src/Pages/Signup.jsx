@@ -13,20 +13,22 @@ function Signup() {
     e.preventDefault();
     setError("");
     if (form.password !== form.confirm) return setError("Passwords do not match");
-    try {
-      const res = await fetch("http://localhost:5000/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, phone: form.phone, password: form.password }),
-      });
-      const data = await res.json();
-      if (!res.ok) return setError(data.message);
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
-    } catch {
-      setError("Server error. Please try again.");
-    }
+    if (form.password.length < 6) return setError("Password must be at least 6 characters");
+
+    // Save user to localStorage (no backend needed)
+    const existingUsers = JSON.parse(localStorage.getItem("users") || "[]");
+    if (existingUsers.find((u) => u.email === form.email))
+      return setError("Email already registered");
+
+    const newUser = { id: Date.now(), name: form.name, email: form.email, phone: form.phone };
+    existingUsers.push({ ...newUser, password: form.password });
+    localStorage.setItem("users", JSON.stringify(existingUsers));
+    localStorage.setItem("token", "local_" + Date.now());
+    localStorage.setItem("user", JSON.stringify(newUser));
+
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect") || "/dashboard";
+    window.location.href = redirect;
   };
 
   return (
@@ -80,18 +82,12 @@ function Signup() {
               </div>
             </div>
             <button type="submit" className="auth-btn">Create Account</button>
-            {error && <p style={{color:"red",marginTop:10,fontSize:"0.85rem",textAlign:"center"}}>{error}</p>}
+            {error && <p style={{ color: "red", marginTop: 10, fontSize: "0.85rem", textAlign: "center" }}>{error}</p>}
           </form>
 
           <div className="auth-divider"><span>or</span></div>
-
-          <p className="auth-switch">
-            Already have an account?{" "}
-            <span onClick={() => navigate("/login")}>Sign in</span>
-          </p>
-          <p className="auth-switch">
-            <span onClick={() => navigate("/")}>← Back to Home</span>
-          </p>
+          <p className="auth-switch">Already have an account?{" "}<span onClick={() => navigate("/login")}>Sign in</span></p>
+          <p className="auth-switch"><span onClick={() => navigate("/")}>← Back to Home</span></p>
         </div>
       </div>
     </div>

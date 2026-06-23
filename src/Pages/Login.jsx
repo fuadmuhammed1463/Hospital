@@ -12,20 +12,19 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.email, password: form.password }),
-      });
-      const data = await res.json();
-      if (!res.ok) return setError(data.message);
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
-    } catch {
-      setError("Server error. Please try again.");
-    }
+
+    // Check user from localStorage (no backend needed)
+    const existingUsers = JSON.parse(localStorage.getItem("users") || "[]");
+    const user = existingUsers.find((u) => u.email === form.email && u.password === form.password);
+    if (!user) return setError("Invalid email or password");
+
+    const { password, ...safeUser } = user;
+    localStorage.setItem("token", "local_" + Date.now());
+    localStorage.setItem("user", JSON.stringify(safeUser));
+
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect") || "/dashboard";
+    window.location.href = redirect;
   };
 
   return (
@@ -59,22 +58,14 @@ function Login() {
               <input name="password" type="password" placeholder="••••••••"
                 value={form.password} onChange={handleChange} required />
             </div>
-            <div className="auth-forgot">
-              <a href="#">Forgot password?</a>
-            </div>
+            <div className="auth-forgot"><a href="#">Forgot password?</a></div>
             <button type="submit" className="auth-btn">Sign In</button>
-            {error && <p style={{color:"red",marginTop:10,fontSize:"0.85rem",textAlign:"center"}}>{error}</p>}
+            {error && <p style={{ color: "red", marginTop: 10, fontSize: "0.85rem", textAlign: "center" }}>{error}</p>}
           </form>
 
           <div className="auth-divider"><span>or</span></div>
-
-          <p className="auth-switch">
-            Don't have an account?{" "}
-            <span onClick={() => navigate("/signup")}>Create one</span>
-          </p>
-          <p className="auth-switch">
-            <span onClick={() => navigate("/")}>← Back to Home</span>
-          </p>
+          <p className="auth-switch">Don't have an account?{" "}<span onClick={() => navigate("/signup")}>Create one</span></p>
+          <p className="auth-switch"><span onClick={() => navigate("/")}>← Back to Home</span></p>
         </div>
       </div>
     </div>

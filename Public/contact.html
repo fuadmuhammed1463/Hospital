@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Burak Eye Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Poppins, sans-serif; }
+    body { background: #f8f9fa; }
+
+    .navbar {
+      background: #0077b6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+    }
+    .navbar a { color: white; text-decoration: none; font-weight: 500; }
+    .nav-links { display: flex; list-style: none; gap: 25px; }
+
+    .hero {
+      height: 40vh;
+      background: linear-gradient(rgba(0,119,182,0.85), rgba(0,119,182,0.85)),
+        url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d") center/cover;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      color: white; text-align: center;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    .hero p  { font-size: 1.2rem; opacity: 0.9; }
+
+    .contact-main {
+      display: flex;
+      gap: 40px;
+      padding: 70px 8%;
+      background: white;
+    }
+    .form-box { flex: 1; }
+    .form-box h2 { font-size: 1.8rem; color: #023e8a; margin-bottom: 25px; }
+
+    .form-row { display: flex; gap: 20px; margin-bottom: 20px; }
+    .form-group { display: flex; flex-direction: column; flex: 1; margin-bottom: 20px; }
+    .form-row .form-group { margin-bottom: 0; }
+
+    .form-group label { font-size: 0.88rem; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 15px;
+      border: 1.5px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: Poppins, sans-serif;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #0077b6; }
+    .form-group textarea { resize: vertical; }
+
+    .submit-btn {
+      width: 100%;
+      background: #38b000;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #2d9200; }
+
+    .map { flex: 1; min-height: 480px; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    .map iframe { width: 100%; height: 100%; border: 0; }
+
+    .footer { background: #0077b6; color: white; text-align: center; padding: 20px; }
+
+    @media (max-width: 768px) {
+      .contact-main { flex-direction: column; }
+      .form-row { flex-direction: column; gap: 0; }
+      .map { min-height: 300px; }
+      .hero h1 { font-size: 2rem; }
+      .navbar { flex-direction: column; gap: 12px; }
+    }
+</style>
+</head>
+<body>
+
+  <script>
+    // Redirect to login if not logged in
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "/login?redirect=/contact.html";
+    }
+  </script>
+
+  <nav class="navbar">
+    <a href="/"><strong>Burak Eye Center</strong></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Contact Us</h1>
+    <p>We are here to help — reach out anytime</p>
+  </section>
+
+  <section class="contact-main">
+    <div class="form-box">
+      <h2>Send Us a Message</h2>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="cc6c644e-0cc2-48c8-b01d-cad7d9a863b1" />
+        <input type="hidden" name="redirect" value="" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="john@email.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+251 900 000 000" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select name="subject" required>
+              <option value="">Select a subject</option>
+              <option>Book Appointment</option>
+              <option>General Inquiry</option>
+              <option>Emergency</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+
+    <div class="map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.519!2d38.7968!3d9.0248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b85cef5ab402d%3A0x8467b6b037a24d49!2sMegenagna%2C%20Addis%20Ababa%2C%20Ethiopia!5e0!3m2!1sen!2set!4v1234567890"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Burak Specialized Eye Care Center</p>
+  </footer>
+
+</body>
+</html>
